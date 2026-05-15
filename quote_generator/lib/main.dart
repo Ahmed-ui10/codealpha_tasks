@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'quotes_screen.dart';
 import 'quotes_data.dart';
 
+// App entry point
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await loadCustomQuotes();   
+  WidgetsFlutterBinding.ensureInitialized(); // Required for async operations before runApp
+  await loadCustomQuotes();   // Load quotes from local storage before building UI
   runApp(MyApp());
 }
 
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Color(0xFF0A0E1A),
       ),
       home: QuoteScreen(),
-      debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false, // Remove debug banner
     );
   }
 }

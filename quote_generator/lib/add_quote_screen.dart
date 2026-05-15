@@ -1,24 +1,27 @@
 import 'package:flutter/material.dart';
 import 'quotes_data.dart';
 
+// Screen to add a new custom quote
 class AddQuoteScreen extends StatefulWidget {
   @override
   _AddQuoteScreenState createState() => _AddQuoteScreenState();
 }
 
 class _AddQuoteScreenState extends State<AddQuoteScreen> {
+  // Controllers for form fields
   final TextEditingController _textController = TextEditingController();
   final TextEditingController _authorController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();  // Form validation key
 
+  // Save the quote and close the screen
   void _save() async {
     if (_formKey.currentState!.validate()) {
       String text = _textController.text.trim();
       String author = _authorController.text.trim();
       if (author.isEmpty) author = "Anonymous";
-      await saveCustomQuote(Quote(text, author));
+      await saveCustomQuote(Quote(text, author)); // Save to SharedPreferences
 
-      Navigator.pop(context, true);
+      Navigator.pop(context, true); // Return true to indicate success
     }
   }
 
@@ -34,6 +37,7 @@ class _AddQuoteScreenState extends State<AddQuoteScreen> {
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
+          // Gradient background from white to black
           gradient: LinearGradient(
             colors: [
               Colors.white,
@@ -80,9 +84,10 @@ class _AddQuoteScreenState extends State<AddQuoteScreen> {
                           color: Colors.white),
                     ),
                     SizedBox(height: 20),
+                    // Quote text input
                     TextFormField(
                       controller: _textController,
-                      style: TextStyle(color: Colors.black),
+                      style: TextStyle(color: Colors.black), // Black text for readability
                       decoration: InputDecoration(
                         labelText: 'Quote text',
                         labelStyle: TextStyle(color: Colors.black87),
@@ -96,6 +101,7 @@ class _AddQuoteScreenState extends State<AddQuoteScreen> {
                           v == null || v.trim().isEmpty ? 'Required' : null,
                     ),
                     SizedBox(height: 16),
+                    // Author input (optional)
                     TextFormField(
                       controller: _authorController,
                       style: TextStyle(color: Colors.black),

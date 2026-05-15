@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'flashcards_data.dart';
 import 'add_edit_flashcard.dart';
 
+// Main screen that displays flashcards and handles navigation
 class FlashcardsScreen extends StatefulWidget {
   @override
   _FlashcardsScreenState createState() => _FlashcardsScreenState();
 }
 
 class _FlashcardsScreenState extends State<FlashcardsScreen> {
+  // Force UI refresh after adding/editing
   void refreshUI() => setState(() {});
 
   @override
@@ -43,6 +45,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Tap to flip card
             GestureDetector(
               onTap: () => setState(() => showAnswer = !showAnswer),
               child: Container(
@@ -90,6 +93,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               style: TextStyle(fontSize: 16),
             ),
             SizedBox(height: 20),
+            // Navigation buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -122,6 +126,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
               ],
             ),
             SizedBox(height: 20),
+            // CRUD buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [

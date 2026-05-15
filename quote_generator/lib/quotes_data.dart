@@ -1,11 +1,13 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+// Quote model
 class Quote {
   final String text;
   final String author;
   Quote(this.text, this.author);
 }
 
+// ------------------- Built-in quotes list (300+ quotes) -------------------
 List<Quote> builtInQuotes = [
   Quote("The only limit is your mind.", "Anonymous"),
   Quote("Stay hungry, stay foolish.", "Steve Jobs"),
@@ -288,8 +290,10 @@ List<Quote> builtInQuotes = [
   Quote("Life is like a box of chocolates. You never know what you're gonna get.", "Forrest Gump"),
 ];
 
+// Dynamic list that holds built-in + custom quotes
 List<Quote> allQuotes = [];
 
+// Load custom quotes from SharedPreferences and merge with built-in ones
 Future<void> loadCustomQuotes() async {
   final prefs = await SharedPreferences.getInstance();
   List<String>? encoded = prefs.getStringList('customQuotes');
@@ -305,10 +309,11 @@ Future<void> loadCustomQuotes() async {
   }
 }
 
+// Save a new custom quote to SharedPreferences
 Future<void> saveCustomQuote(Quote q) async {
   final prefs = await SharedPreferences.getInstance();
   List<String> existing = prefs.getStringList('customQuotes') ?? [];
   existing.add('${q.text}||${q.author}');
   await prefs.setStringList('customQuotes', existing);
-  await loadCustomQuotes(); 
+  await loadCustomQuotes();  // Reload to refresh allQuotes
 }

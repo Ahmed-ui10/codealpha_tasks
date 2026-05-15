@@ -2,20 +2,22 @@ import 'package:flutter/material.dart';
 import 'quotes_data.dart';
 import 'add_quote_screen.dart';
 
+// Main screen displaying random quotes
 class QuoteScreen extends StatefulWidget {
   @override
   _QuoteScreenState createState() => _QuoteScreenState();
 }
 
 class _QuoteScreenState extends State<QuoteScreen> {
-  late Quote currentQuote;
+  late Quote currentQuote; // Current displayed quote
 
   @override
   void initState() {
     super.initState();
-    _getRandomQuote();
+    _getRandomQuote(); // Load a random quote when screen opens
   }
 
+  // Select a random quote from allQuotes list
   void _getRandomQuote() {
     if (allQuotes.isEmpty) return;
     final randomIndex =
@@ -25,11 +27,13 @@ class _QuoteScreenState extends State<QuoteScreen> {
     });
   }
 
+  // Refresh the screen (e.g., after adding a new quote)
   void _refresh() {
     _getRandomQuote();
     setState(() {});
   }
 
+  // Show a snackbar when a quote is successfully added
   void _showSuccessMessage() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -71,6 +75,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Quote card
             Container(
               margin: EdgeInsets.symmetric(horizontal: 20),
               padding: EdgeInsets.all(24),
@@ -103,6 +108,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
               ),
             ),
             SizedBox(height: 30),
+            // Button to get a new random quote
             ElevatedButton.icon(
               onPressed: _getRandomQuote,
               icon: Icon(Icons.refresh),
@@ -113,6 +119,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
               ),
             ),
             SizedBox(height: 15),
+            // Button to open AddQuoteScreen
             ElevatedButton.icon(
               onPressed: () async {
                 bool? added = await Navigator.push(
@@ -121,7 +128,7 @@ class _QuoteScreenState extends State<QuoteScreen> {
                 );
                 if (added == true) {
                   _refresh();
-                  _showSuccessMessage(); 
+                  _showSuccessMessage();
                 }
               },
               icon: Icon(Icons.add),

@@ -1,43 +1,49 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+// Model for a single flashcard
 class Flashcard {
   String question;
   String answer;
   Flashcard({required this.question, required this.answer});
 }
 
+// Global list of all flashcards (built-in + custom)
 List<Flashcard> flashcards = [];
-int currentIndex = 0;
-bool showAnswer = false;
+int currentIndex = 0;      // Currently displayed card index
+bool showAnswer = false;    // Whether to show answer or question
 
+// Load flashcards from SharedPreferences
 Future<void> loadFlashcards() async {
   final prefs = await SharedPreferences.getInstance();
   String? stored = prefs.getString('flashcards');
   if (stored != null) {
-    List<String> items = stored.split('|||');
+    List<String> items = stored.split('|||'); // Split by triple pipe delimiter
     flashcards.clear();
     for (String item in items) {
-      List<String> parts = item.split('||');
+      List<String> parts = item.split('||'); // Split question and answer
       if (parts.length == 2) {
         flashcards.add(Flashcard(question: parts[0], answer: parts[1]));
       }
     }
   }
+  // If no data exists, populate with default flashcards
   if (flashcards.isEmpty) {
     flashcards.addAll(getDefaultFlashcards());
     await saveFlashcards();
   }
 }
 
+// Save flashcards to SharedPreferences
 Future<void> saveFlashcards() async {
   final prefs = await SharedPreferences.getInstance();
   List<String> items = flashcards.map((card) => "${card.question}||${card.answer}").toList();
-  await prefs.setString('flashcards', items.join('|||'));
+  await prefs.setString('flashcards', items.join('|||')); // Join with triple pipe
 }
 
+// Returns a large list of default flashcards (over 400 cards)
 List<Flashcard> getDefaultFlashcards() {
   return [
-    // ==================== 1. PROGRAMMING & FLUTTER ====================
+   // ==================== 1. PROGRAMMING & FLUTTER ====================
     Flashcard(question: "What does HTML stand for?", answer: "Hyper Text Markup Language"),
     Flashcard(question: "What is CSS used for?", answer: "Styling web pages"),
     Flashcard(question: "Which keyword declares a variable in JavaScript?", answer: "let, const, var"),

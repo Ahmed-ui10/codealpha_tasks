@@ -3,8 +3,8 @@ import 'flashcards_data.dart';
 import 'flashcards_screen.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await loadFlashcards();
+  WidgetsFlutterBinding.ensureInitialized(); // Required for async before runApp
+  await loadFlashcards(); // Load flashcards from storage
   runApp(FlashcardApp());
 }
 
